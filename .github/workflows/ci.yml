@@ -4,9 +4,15 @@ on: pull_request
 permissions:
   contents: read
 
+# A new push cancels the older runs of the same pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -20,6 +26,7 @@ jobs:
 
   miri:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -38,8 +45,20 @@ jobs:
   # with `gh actions-lock` after changing any `uses:`.
   actions-lock:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: github/gh-actions-lock@verify/v0.5.1
+
+  # Lints this workflow with the pinned jactionlint (scripts/jactionlint.sh:
+  # version and archive hashes in scripts/jactionlint-pin.txt, offline).
+  lint-workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/jactionlint.sh

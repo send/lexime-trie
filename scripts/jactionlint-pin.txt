@@ -1,0 +1,7 @@
+# jactionlint (https://github.com/jdx/jactionlint) release that
+# scripts/jactionlint.sh downloads, and the sha256 of each platform's archive
+# (from the release's jactionlint_<version>_checksums.txt). An archive whose
+# hash differs is discarded, never extracted.
+version = "2.7.0"
+linux_amd64 = "a86405db17b2dd04c0b431d07da7c4cc3ff49f13f5b3c0f72d732d72af4bee7a"
+darwin_arm64 = "2d5b5cad53212b5d6eee235596715c24d25acbcdbe73e347fe49785395458814"

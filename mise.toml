@@ -26,6 +26,10 @@ run = "cargo fmt --check"
 description = "Run tests under Miri (requires nightly)"
 run = "cargo +nightly miri test"
 
+[tasks.lint-workflows]
+description = "Lint the GitHub Actions workflows with the pinned jactionlint (scripts/jactionlint.sh)"
+run = "bash scripts/jactionlint.sh"
+
 [tasks."ci:fast"]
 description = "Fast CI (no miri) — fmt, check, build, test"
 run = [
