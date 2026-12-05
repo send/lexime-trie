@@ -8,21 +8,38 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-      - uses: jdx/mise-action@v2
+      - uses: Swatinem/rust-cache@v2.9.3
+      - uses: jdx/mise-action@v5.5.0
       - run: mise run ci:fast
 
   miri:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@nightly
         with:
           components: miri, rust-src
-      - uses: Swatinem/rust-cache@v2
-      - uses: jdx/mise-action@v2
+      - uses: Swatinem/rust-cache@v2.9.3
+      - uses: jdx/mise-action@v5.5.0
       - run: mise run miri
+
+  # The workflow lockfile (.github/workflows/actions.lock) pins every action
+  # these workflows use to a commit; the repo's "require actions pinned to a
+  # full-length SHA" setting accepts a locked tag ref. Fails when a `uses:` is
+  # missing from the lockfile, an entry is stale, or a tag moved. Regenerate
+  # with `gh actions-lock` after changing any `uses:`.
+  actions-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
