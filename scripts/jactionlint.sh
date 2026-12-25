@@ -43,6 +43,10 @@ if [[ ! -x $bin ]]; then
   mkdir -p "$dir"
   mv "$tmp/x/jactionlint" "$bin.$$"
   mv "$bin.$$" "$bin"   # atomic: a concurrent run never sees a half-written binary
+  # Here, not left to the trap: the exec below replaces the shell without
+  # running it.
+  rm -rf "$tmp"
+  trap - EXIT
 fi
 
 exec "$bin" --no-online "$@"
